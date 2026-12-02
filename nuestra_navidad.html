@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b0711">
+<title>Nuestra Navidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#2b0711; --vino:#5a1224; --burdeos:#8d2038; --pino:#1f5a3f;
+  --oro:#d9b45a; --oro-claro:#f2dc9a; --oro-hondo:#a8841f;
+  --crema:#f7ecd6; --papel:#fbf4e4; --tinta:#40191f; --rosa:#e9b7b3;
+  --script:'Pinyon Script','Great Vibes',cursive;
+  --serif:'Cormorant Garamond',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noche)}
+body{
+  min-height:100vh;font-family:var(--serif);color:var(--crema);overflow-x:hidden;position:relative;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%,#8f2a43 0%,transparent 72%),
+    radial-gradient(ellipse 120% 60% at 50% 110%,#16040a 0%,transparent 65%),
+    linear-gradient(#4b0f20,#2b0711 70%) fixed;
+}
+/* papel tapiz muy sutil */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 1px 1px,rgba(242,220,154,.07) 1px,transparent 1.6px) 0 0/26px 26px;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+/* ── Guirnalda de luces ── */
+.lights{position:absolute;top:0;left:0;right:0;height:48px;z-index:5;pointer-events:none}
+.lights svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lights i{
+  position:absolute;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 55% 55%;
+  background:var(--oro-claro);box-shadow:0 0 10px 3px rgba(217,180,90,.75);
+  animation:tw 2.4s ease-in-out infinite alternate;
+}
+.lights i:nth-of-type(3n){background:#ff9aa6;box-shadow:0 0 10px 3px rgba(224,64,90,.7);animation-delay:.7s}
+.lights i:nth-of-type(3n+1){background:#a8efc0;box-shadow:0 0 10px 3px rgba(58,168,102,.65);animation-delay:1.3s}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+
+/* ── Cabecera ── */
+header{text-align:center;padding:92px 20px 6px;position:relative;z-index:2}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--oro-claro);font-size:1.15rem}
+.orn::before,.orn::after{content:"";width:min(90px,22vw);height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+.orn::after{transform:scaleX(-1)}
+h1{
+  font-family:var(--script);font-weight:400;font-size:clamp(3.6rem,14vw,7rem);line-height:1.25;padding:.04em .1em;
+  background:linear-gradient(180deg,#fdf0c4 5%,var(--oro) 58%,#b98f35 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 22px rgba(217,180,90,.28));
+}
+#welcome{max-width:34ch;margin:2px auto 0;font-style:italic;font-weight:500;font-size:clamp(1.2rem,3.6vw,1.55rem);line-height:1.45;opacity:.95;white-space:pre-line;text-wrap:balance}
+#status{
+  display:inline-flex;flex-direction:column;gap:2px;margin-top:22px;padding:10px 22px;border-radius:999px;
+  border:1px solid rgba(217,180,90,.45);background:rgba(43,7,17,.55);backdrop-filter:blur(3px);
+  font-size:1.05rem;line-height:1.35;color:var(--crema);
+}
+#status .s2{font-size:.95rem;font-style:italic;color:var(--oro-claro)}
+
+/* ── Regalos ── */
+main{
+  max-width:880px;margin:38px auto 56px;padding:0 18px;display:grid;
+  grid-template-columns:repeat(6,1fr);gap:18px 16px;position:relative;z-index:2;
+}
+.gift{
+  all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:1;isolation:isolate;
+  transition:transform .3s cubic-bezier(.3,1.5,.5,1),filter .3s;
+}
+.gift:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.gift:focus-visible{outline:2px solid var(--oro-claro);outline-offset:4px;border-radius:10px}
+.gift svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.gift .lid{
+  transform-box:fill-box;transform-origin:50% 100%;
+  transition:transform .75s cubic-bezier(.3,1.5,.5,1),opacity .6s ease .1s;
+}
+.gift.open .lid{transform:translate(-5px,-34px) rotate(-16deg);opacity:0}
+.gift.open svg .gbody{animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.06)}}
+.gift.c0{--c:#8d2038;--r:#e8c96e}
+.gift.c1{--c:#1f5a3f;--r:#e8c96e}
+.gift.c2{--c:#efe0bf;--r:#8d2038}
+.gift.c3{--c:#c4727f;--r:#f7ecd6}
+.gift.d24{--c:#c59a35;--r:#7d1d34}
+.gift.d24:not(.locked)::before{
+  content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,220,154,.4),transparent 66%);
+}
+.num{
+  position:absolute;left:50%;bottom:11%;transform:translateX(-50%);z-index:4;
+  width:clamp(25px,34%,36px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  background:var(--crema);color:var(--vino);border:2px solid var(--oro);
+  font:700 clamp(.95rem,2.6vw,1.2rem)/1 var(--serif);box-shadow:0 2px 6px rgba(0,0,0,.45);
+}
+.gift.c2 .num{background:var(--vino);color:var(--crema)}
+.gift.d24 .num{background:var(--vino);color:var(--oro-claro)}
+.gift.seen .num::after{content:"♥";position:absolute;top:-9px;right:-9px;font-size:.95rem;color:#ff6b81;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.lk{
+  display:none;position:absolute;right:5%;top:38%;z-index:5;width:24px;height:24px;border-radius:50%;
+  place-items:center;background:rgba(30,6,12,.78);border:1px solid rgba(242,220,154,.6);
+}
+.lk svg{position:static;width:12px;height:12px;filter:none}
+.gift.locked{filter:saturate(.35) brightness(.72)}
+.gift.locked .lk{display:grid}
+.gift.locked:hover{transform:none}
+.gift.shake{animation:sh .45s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* el regalo de hoy: único elemento que respira */
+.gift.today::before{
+  content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,220,154,.6),transparent 65%);
+  animation:halo 2.6s ease-in-out infinite;
+}
+@keyframes halo{50%{transform:scale(1.15);opacity:.6}}
+
+.spark{position:fixed;z-index:80;pointer-events:none;color:var(--oro-claro);font-size:1.2rem;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+
+/* ── Tarjeta ── */
+.modal{
+  position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:18px 12px;
+  background:rgba(20,3,8,.84);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;backdrop-filter:blur(5px);
+}
+.modal.on{opacity:1;visibility:visible}
+.card{
+  position:relative;width:min(540px,100%);max-height:90vh;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 15% 0%,#fffaf0,transparent 60%),var(--papel);color:var(--tinta);
+  border-radius:6px;box-shadow:0 0 0 1px var(--oro-hondo),0 0 0 6px var(--papel),0 0 0 7px var(--oro),0 28px 70px rgba(0,0,0,.65);
+  transform:scale(.85) translateY(30px);transition:transform .55s cubic-bezier(.3,1.4,.5,1);
+}
+.modal.on .card{transform:none}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(168,132,31,.4);border-radius:3px;pointer-events:none;z-index:2}
+.sheet{overflow:auto;padding:30px 28px 22px;text-align:center;overscroll-behavior:contain}
+.x{
+  all:unset;cursor:pointer;position:absolute;top:14px;right:14px;z-index:4;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(251,244,228,.92);color:var(--vino);font-size:1.5rem;line-height:1;
+  box-shadow:0 1px 5px rgba(0,0,0,.3);
+}
+.x:hover{background:#fff}
+.x:focus-visible,.pn button:focus-visible{outline:2px solid var(--burdeos);outline-offset:2px}
+.polaroid{
+  position:relative;width:90%;margin:6px auto 0;padding:10px 10px 36px;background:#fff;
+  box-shadow:0 8px 22px rgba(60,20,20,.35);transform:rotate(-1.3deg);
+}
+.polaroid::before{
+  content:"";position:absolute;top:-13px;left:50%;width:88px;height:26px;transform:translateX(-50%) rotate(2deg);
+  background:rgba(233,183,179,.75);box-shadow:0 1px 3px rgba(0,0,0,.15);
+}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e8d6b4}
+.day{margin-top:24px;font-style:italic;font-size:1.1rem;color:var(--pino);font-weight:600}
+.card h2{font-family:var(--script);font-weight:400;font-size:clamp(2.3rem,8vw,3rem);line-height:1.2;color:var(--burdeos);margin-top:2px;text-wrap:balance}
+.rule{height:12px;margin:8px auto 6px;width:140px;position:relative}
+.rule::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--oro-hondo),transparent)}
+.rule::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);padding:0 8px;background:var(--papel);color:var(--oro-hondo);font-size:.8rem}
+.txt{font-size:1.28rem;line-height:1.62;white-space:pre-line;max-width:44ch;margin:8px auto 0;text-wrap:pretty}
+.ded{font-family:var(--script);font-size:2.3rem;line-height:1.3;color:var(--oro-hondo);margin-top:14px;white-space:pre-line}
+.card.final .txt{text-align:left;font-size:1.3rem}
+.card.final .polaroid{width:78%}
+.pn{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:12px;border-top:1px solid rgba(168,132,31,.3)}
+.pn button{all:unset;cursor:pointer;padding:6px 10px;border-radius:6px;font-style:italic;font-size:1.05rem;color:var(--vino)}
+.pn button:hover{background:rgba(141,32,56,.08)}
+.pn button[disabled]{visibility:hidden}
+
+#toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,24px);opacity:0;visibility:hidden;z-index:90;max-width:min(92vw,460px);text-align:center;
+  background:rgba(43,7,17,.96);color:var(--oro-claro);border:1px solid var(--oro);padding:12px 22px;border-radius:14px;
+  font-size:1.1rem;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s,visibility .3s;
+}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+footer{text-align:center;padding:0 16px 44px;font-style:italic;font-size:1.1rem;color:var(--oro-claro);opacity:.85;position:relative;z-index:2}
+
+@media(max-width:600px){
+  main{grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:0 12px}
+  .gift.open .lid{transform:translate(-4px,-26px) rotate(-16deg)}
+  .sheet{padding:28px 20px 18px}
+  #status{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+</svg>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+<header>
+  <div class="orn">✦</div>
+  <h1 id="title"></h1>
+  <p id="welcome"></p>
+  <p id="status"><span class="s1"></span><span class="s2"></span></p>
+</header>
+<main id="grid"></main>
+<footer>Hecho con todo mi amor ♥</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" id="mClose" aria-label="Cerrar">×</button>
+    <div class="sheet" id="sheet">
+      <figure class="polaroid"><img class="photo" id="mPhoto" alt="Nuestro recuerdo"></figure>
+      <p class="day" id="mDay"></p>
+      <h2 id="mTitle"></h2>
+      <div class="rule"></div>
+      <p class="txt" id="mText"></p>
+      <p class="ded" id="mDed"></p>
+      <div class="pn">
+        <button id="mPrev">‹ Anterior</button>
+        <button id="mNext">Siguiente ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ✏️  PERSONALIZA AQUÍ  (solo edita esta sección)
+   ═══════════════════════════════════════════════════════════ */
+const CONFIG = {
+  titulo: "Nuestra Navidad",
+  bienvenida: "Cada día de diciembre abre un regalo\npara recordar nuestros momentos juntos.",
+
+  // true  = cada regalo se abre solo desde su fecha (el día N de diciembre) en adelante
+  // false = todos los regalos se pueden abrir ya (útil para probar)
+  bloquearPorFecha: true,
+  anio: 2026,
+
+  // Para probar el bloqueo sin cambiar el reloj del celular, escribe una fecha: "2026-12-10"
+  // Déjalo en null para usar la fecha real de hoy.
+  fechaPrueba: null
+};
+
+/* foto: ruta de la imagen. Ejemplos: "fotos/dia1.jpg"  o  "https://tusitio.com/foto.jpg"
+   Si la dejas vacía ("") o la ruta falla, se muestra un corazón dorado. */
+const DIAS = [
+  /*DIA 1*/ { titulo: "Cuando nos conocimos", texto: "En el momento que te vi, no sabía todo lo que estaba por pasar. Mi vida cambió desde que te conocí, todavía me acuerdo cuando estábamos en aquella granjita donde paseamos y vimos animales. De todas las casualidades de mi vida, tú eres mi favorita.", foto: "fotos/dia1.jpg" },
+  /*DIA 2*/ { titulo: "El primer acto de amor", texto: "Quizás para otros solo fue descargar un videojuego, pero para mí significó algo más: compartir algo que me gustaba contigo y encontrar una nueva forma de pasar tiempo juntos.", foto: "fotos/dia2.jpg" },
+  /*DIA 3*/ { titulo: "Camping en el parque", texto: "Una pequeña aventura, un momento diferente y tú a mi lado. No necesitábamos grandes planes para disfrutar de nuestra compañía y crear otro recuerdo bonito.", foto: "fotos/dia3.jpg" },
+  /*DIA 4*/ { titulo: "Nuestra canción: Give You What You Want", texto: "Hay canciones que simplemente escuchas y otras que te hacen pensar en alguien especial. Esta siempre me llevará a ti y al momento en que quise dedicártela.", foto: "fotos/dia4.jpg" },
+  /*DIA 5*/ { titulo: "Cuando compramos tazas", texto: "Unas simples tazas que terminaron convirtiéndose en otro recuerdo nuestro. Me gusta que hasta las cosas más cotidianas tengan una historia cuando las comparto contigo.", foto: "fotos/dia5.jpg" },
+  /*DIA 6*/ { titulo: "Echados en la playa", texto: "Sin preocuparnos por nada, simplemente disfrutando del momento. De esos días en los que estar juntos era todo lo que necesitábamos.", foto: "fotos/dia6.jpg" },
+  /*DIA 7*/ { titulo: "Corazón en Minecraft", texto: "Hasta en un mundo de bloques encontramos la manera de construir algo bonito. Un pequeño corazón que representa todo lo que me gusta construir contigo.", foto: "fotos/dia7.jpg" },
+  /*DIA 8*/ { titulo: "Cine del Jockey Plaza", texto: "Una película que probablemente no pudiste disfrutar del todo porque no alcanzabas a ver bien jajaja. Pero lo importante es que fuimos juntos y ahora tenemos una anécdota más para recordar.", foto: "fotos/dia8.jpg" },
+  /*DIA 9*/ { titulo: "Flying Squirrel", texto: "Entre caídas, risas y momentos inesperados, vivimos otra aventura juntos. Me encanta que podamos hacer estas locuras y terminar riéndonos de todo.", foto: "fotos/dia9.jpg" },
+  /*DIA 10*/ { titulo: "Mi cumpleaños", texto: "Un año más de vida, pero con una compañía que hizo que ese día fuera mucho más especial. Gracias por formar parte de mis momentos importantes y por hacerme sentir tan querido.", foto: "fotos/dia10.jpg" },
+  /*DIA 11*/ { titulo: "Desfile y feria", texto: "Otro día de esos en los que salimos a conocer, caminar y disfrutar juntos. A veces no importa tanto lo que hacemos, sino tenerte a mi lado mientras lo hacemos.", foto: "fotos/dia11.jpg" },
+  /*DIA 12*/ { titulo: "Cuando hicimos un postre y hundí la cuchara", texto: "Nuestra pequeña aventura en la cocina jajaja. Puede que no todo haya salido como esperábamos, especialmente por mi culpa y esa cuchara, pero definitivamente fue un momento que valió la pena.", foto: "fotos/dia12.jpg" },
+  /*DIA 13*/ { titulo: "Parque de la Amistad | Teatro", texto: "Una salida diferente, compartiendo una tarde entre paseos y teatro. Otro recuerdo que guardo con cariño porque lo viví contigo.", foto: "fotos/dia13.jpg" },
+  /*DIA 14*/ { titulo: "Cuando me quedé hasta tarde porque te sentías mal", texto: "No siempre se trata de salir o hacer algo divertido. También quiero estar contigo en los días difíciles, acompañarte, cuidarte y recordarte que no tienes que pasar por nada sola.", foto: "fotos/dia14.jpg" },
+  /*DIA 15*/ { titulo: "Jacuzzi", texto: "Un momento para relajarnos, olvidarnos de todo y disfrutar de estar juntos. Otro recuerdo bonito de esos que me gustaría volver a repetir contigo.", foto: "fotos/dia15.jpg" },
+  /*DIA 16*/ { titulo: "Masaje en el mueble", texto: "Porque también me gusta consentirte y hacerte sentir bien. Aunque sea con un masaje improvisado en el mueble, siempre voy a disfrutar de esos pequeños momentos contigo.", foto: "fotos/dia16.jpg" },
+  /*DIA 17*/ { titulo: "Objeto maldito", texto: "Todavía no sé qué tiene ese objeto, pero definitivamente se ganó un lugar en nuestra colección de recuerdos extraños jajaja. Algunas historias no necesitan explicación, solo haberlas vivido juntos.", foto: "fotos/dia17.jpg" },
+  /*DIA 18*/ { titulo: "Juego de boletos", texto: "Un simple viaje en micro terminó convirtiéndose en una competencia para ver quién sacaba el número más alto. Me encanta cómo podemos divertirnos hasta con las cosas más sencillas.", foto: "fotos/dia18.jpg" },
+  /*DIA 19*/ { titulo: "Torta por mi tesis", texto: "Uno de esos detalles que nunca voy a olvidar. En medio de todo el esfuerzo de mi tesis, tu sorpresa en forma de corazón me recordó lo bonito que es tenerte apoyándome y celebrando conmigo.", foto: "fotos/dia19.jpg" },
+  /*DIA 20*/ { titulo: "Su cumpleaños", texto: "Un día para celebrar a una de mis personas favoritas en el mundo. Espero poder acompañarte en muchísimos cumpleaños más, haciéndote sonreír y recordándote lo especial que eres para mí.", foto: "fotos/dia20.jpg" },
+  /*DIA 21*/ { titulo: "AirBnB", texto: "Ese momento mirando por la ventana, compartiendo un espacio y disfrutando de nuestra compañía. A veces me gustaría detener el tiempo y quedarme un poquito más en esos momentos contigo.", foto: "fotos/dia21.jpg" },
+  /*DIA 22*/ { titulo: "Jugar juntos", texto: "Me gusta tener actividades que podamos compartir, competir, reírnos y pasar horas jugando. No importa quién gane, porque mi parte favorita siempre será jugar contigo.", foto: "fotos/dia22.jpg" },
+  /*DIA 23*/ { titulo: "El futuro", texto: "Todavía nos quedan muchísimos lugares por conocer, experiencias por vivir y recuerdos por crear. No sé exactamente qué nos espera, pero sí sé que me hace ilusión imaginar todo lo que podemos vivir juntos.", foto: "fotos/dia23.jpg" },
+  { // Día 24: carta larga + dedicatoria. Usa \n para saltos de línea.
+    titulo: "Tú y Yo",
+    texto: "Mi amor,\n\nCuando empecé este calendario quería regalarte 24 recuerdos, pero mientras los elegía entendí que en realidad eran 24 razones para darte las gracias. Gracias por cada risa, por cada abrazo, por cada día en que tomaste mi mano sin que yo tuviera que pedírtelo.\n\nContigo aprendí que el amor no está en los grandes gestos, sino en los pequeños momentos que se vuelven hogar. Y mi hogar tiene tu nombre.\n\nNo sé cuántas Navidades nos esperan, pero quiero pasar todas a tu lado, abriendo juntos los regalos más bonitos: los días que aún nos faltan por vivir.\n\nTe amo hoy, mañana y siempre.",
+    dedicatoria: "Feliz Navidad, mi amor ♥\n",
+    foto: "fotos/dia24.jpg"
+  }
+];
+/* ═══════════════ FIN DE LA PERSONALIZACIÓN ═══════════════ */
+
+(function(){
+const $=s=>document.querySelector(s);
+const KEY='adv_seen_'+CONFIG.anio;
+let seen=[];
+try{seen=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
+let current=0;
+
+/* ── Control por fecha ── */
+// Fecha de hoy (sin hora). Si CONFIG.fechaPrueba tiene valor, se usa esa para probar.
+function hoy(){
+  if(CONFIG.fechaPrueba){
+    const p=String(CONFIG.fechaPrueba).split('-').map(Number);
+    if(p.length===3&&p.every(x=>!isNaN(x)))return new Date(p[0],p[1]-1,p[2]);
+  }
+  const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());
+}
+// Último día de diciembre que ya se puede abrir (0 = ninguno todavía, 24 = todos)
+function limite(){
+  const h=hoy();
+  if(h.getFullYear()>CONFIG.anio)return 24;
+  if(h.getFullYear()<CONFIG.anio||h.getMonth()<11)return 0;
+  return Math.min(24,h.getDate());
+}
+const lock=n=>CONFIG.bloquearPorFecha&&n>limite();
+const faltan=n=>Math.round((new Date(CONFIG.anio,11,n)-hoy())/864e5);
+const esHoy=n=>{const h=hoy();return h.getFullYear()===CONFIG.anio&&h.getMonth()===11&&h.getDate()===n;};
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3600);}
+function placeholder(){
+  const s='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d97a"/><stop offset="1" stop-color="#e9c3c3"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><text x="400" y="340" font-size="170" text-anchor="middle" fill="#8b1e35">♥</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+}
+
+/* ── Regalo en SVG ── */
+const GIFT=
+ '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+
+ '<ellipse cx="50" cy="94" rx="38" ry="4" fill="#000" opacity=".28"/>'+
+ '<g class="gbody">'+
+  '<rect x="13" y="48" width="74" height="45" rx="3" fill="var(--c)"/>'+
+  '<rect x="43" y="48" width="14" height="45" fill="var(--r)"/>'+
+  '<rect x="13" y="48" width="74" height="45" rx="3" fill="url(#shade)"/>'+
+ '</g>'+
+ '<g class="lid">'+
+  '<rect x="8" y="35" width="84" height="16" rx="3" fill="var(--c)"/>'+
+  '<rect x="43" y="35" width="14" height="16" fill="var(--r)"/>'+
+  '<rect x="8" y="35" width="84" height="16" rx="3" fill="url(#shade)"/>'+
+  '<path d="M50 35C40 11 19 14 25 27C28 34 42 35 50 35Z" fill="var(--r)" stroke="#000" stroke-opacity=".22" stroke-width=".8"/>'+
+  '<path d="M50 35C60 11 81 14 75 27C72 34 58 35 50 35Z" fill="var(--r)" stroke="#000" stroke-opacity=".22" stroke-width=".8"/>'+
+  '<path d="M49 34C41 20 32 20 33 26C34 31 43 33 49 34Z" fill="#000" opacity=".16"/>'+
+  '<path d="M51 34C59 20 68 20 67 26C66 31 57 33 51 34Z" fill="#000" opacity=".16"/>'+
+  '<circle cx="50" cy="34" r="5.2" fill="var(--r)" stroke="#000" stroke-opacity=".25" stroke-width=".8"/>'+
+  '<circle cx="48.6" cy="32.6" r="1.6" fill="#fff" opacity=".45"/>'+
+ '</g></svg>';
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="#f2dc9a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+function status(){
+  const s1=$('#status .s1'),s2=$('#status .s2'),l=limite();
+  if(!CONFIG.bloquearPorFecha){s1.textContent='Puedes abrir todos los regalos.';}
+  else if(l===0){const d=faltan(1);s1.textContent=d===1?'Mañana empieza todo: el primer regalo se abre el 1 de diciembre.':'Faltan '+d+' días para abrir el primer regalo.';}
+  else if(l<24){s1.textContent='Hoy ya puedes abrir hasta el regalo '+l+'. Mañana te espera el '+(l+1)+'.';}
+  else{s1.textContent='Ya puedes abrir todos los regalos.';}
+  s2.textContent='Llevas '+seen.length+' de '+DIAS.length+' abiertos';
+}
+
+function render(){
+  const g=$('#grid');g.innerHTML='';
+  DIAS.forEach((d,i)=>{
+    const n=i+1,b=document.createElement('button');
+    b.className='gift c'+((i+Math.floor(i/2))%4)+(n===24?' d24':'')+(seen.includes(n)?' seen':'')+(lock(n)?' locked':'')+(CONFIG.bloquearPorFecha&&esHoy(n)?' today':'');
+    b.setAttribute('aria-label',lock(n)?'Regalo del día '+n+', todavía bloqueado':'Abrir regalo del día '+n);
+    b.innerHTML=GIFT+'<span class="num">'+n+'</span><span class="lk">'+LOCK+'</span>';
+    b.onclick=()=>openGift(n,b);
+    g.appendChild(b);
+  });
+  status();
+}
+function sparks(el,count){
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');s.className='spark';s.textContent=['✦','★','✧','♥'][i%4];
+    s.style.left=cx+'px';s.style.top=cy+'px';
+    s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(Math.random()*-260-20)+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1000);
+  }
+}
+function openGift(n,el){
+  if(lock(n)){
+    el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),450);
+    const d=faltan(n);
+    toast('Todavía no es el momento 💌 Este regalo se abre el '+n+' de diciembre'+(d===1?' (mañana)':' (en '+d+' días)'));
+    return;
+  }
+  el.classList.add('open');sparks(el,n===24?36:14);
+  setTimeout(()=>show(n),750);
+}
+function show(n){
+  if(lock(n))return; // seguridad extra
+  current=n;
+  const d=DIAS[n-1],img=$('#mPhoto');
+  img.onerror=()=>{img.onerror=null;img.src=placeholder();};
+  img.src=d.foto||placeholder();
+  $('#mDay').textContent=n+' de diciembre';
+  $('#mTitle').textContent=d.titulo;
+  $('#mText').textContent=d.texto;
+  $('#mDed').textContent=d.dedicatoria||'';
+  $('#card').classList.toggle('final',n===24);
+  $('#mPrev').disabled=n<=1;
+  $('#mNext').disabled=n>=DIAS.length||lock(n+1);
+  $('#sheet').scrollTop=0;
+  const m=$('#modal');m.classList.add('on');m.setAttribute('aria-hidden','false');
+  if(!seen.includes(n)){seen.push(n);try{localStorage.setItem(KEY,JSON.stringify(seen));}catch(e){}}
+  render();
+  if(n===24)setTimeout(()=>sparks($('#mTitle'),40),400);
+}
+function close(){
+  const m=$('#modal');m.classList.remove('on');m.setAttribute('aria-hidden','true');
+  const b=$('#grid').children[current-1];if(b)b.focus({preventScroll:true});
+}
+$('#modal').onclick=e=>{if(e.target.id==='modal')close();};
+$('#mClose').onclick=close;
+$('#mPrev').onclick=()=>{if(current>1)show(current-1);};
+$('#mNext').onclick=()=>{if(current<DIAS.length&&!lock(current+1))show(current+1);};
+document.addEventListener('keydown',e=>{
+  if(!$('#modal').classList.contains('on'))return;
+  if(e.key==='Escape')close();
+  if(e.key==='ArrowLeft'&&current>1)show(current-1);
+  if(e.key==='ArrowRight'&&current<DIAS.length&&!lock(current+1))show(current+1);
+});
+
+$('#title').textContent=CONFIG.titulo;document.title=CONFIG.titulo;
+$('#welcome').textContent=CONFIG.bienvenida;
+
+/* ── Guirnalda: 4 festones con 5 bombillas cada uno ── */
+(function(){
+  const L=$('#lights');
+  L.innerHTML='<svg viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 1Q12.5 10 25 1Q37.5 10 50 1Q62.5 10 75 1Q87.5 10 100 1" fill="none" stroke="#c9a24a" stroke-width="1.3" vector-effect="non-scaling-stroke" opacity=".75"/></svg>';
+  for(let s=0;s<4;s++)for(let k=0;k<5;k++){
+    const t=(k+.5)/5,i=document.createElement('i');
+    i.style.left=(s*25+t*25)+'%';
+    i.style.top=((1+18*t*(1-t))/12*100)+'%';
+    L.appendChild(i);
+  }
+})();
+
+/* ── Nieve suave ── */
+const cv=$('#snow'),cx=cv.getContext('2d');let W,H,fl=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+size();addEventListener('resize',size);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<75;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.6+.8,v:Math.random()*.7+.35,d:Math.random()*Math.PI*2,a:Math.random()*.5+.35});
+  (function snow(){
+    cx.clearRect(0,0,W,H);
+    fl.forEach(f=>{f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.5;if(f.y>H){f.y=-5;f.x=Math.random()*W;}
+      cx.fillStyle='rgba(255,255,255,'+f.a+')';cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();});
+    requestAnimationFrame(snow);
+  })();
+}
+
+render();
+// Si la página se queda abierta, desbloquea al cambiar de día
+let lastLimit=limite();
+setInterval(()=>{const l=limite();if(l!==lastLimit){lastLimit=l;if(!$('#modal').classList.contains('on'))render();}},60000);
+})();
+</script>
+</body>
+</html>
